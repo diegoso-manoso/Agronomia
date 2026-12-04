@@ -9,15 +9,14 @@
     <main>
         <div class="container">
             <%- include('../secciones/menu'); %>
-                <h1>Productos EJS</h1>
-                <!--Aqui va el contenido principal-->
+                <h1>Abastos Agrónomos</h1>
 
                 <div class="row mt-5">
                     <div class="col-2"></div>
                     <div class="col-8">
-                        <a class="btn btn-primary" href="/insertarProducto">Nuevo Producto</a>
+                        <a class="btn btn-primary" href="/insertarProducto">Nuevo Insumo</a>
                         <div class="card-header">
-                            <h2>Lista de Productos</h2>
+                            <h2>Lista de Insumos</h2>
                         </div>
                         <div class="card-body">
                             <table class="table">
@@ -26,14 +25,21 @@
                                         <th>ID</th>
                                         <th>Nombre</th>
                                         <th>Marca</th>
-                                        <th>Precio</th>
+                                        <th>Precio $</th>
+                                        <th>Precio a Venta $</th>
                                         <th>Editar</th>
                                         <th>Eliminar</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <% productos.forEach((producto)=> {
-                                        %>
+                                        const precioVentaMostrar =
+                                            producto.precioVentaProducto !== undefined &&
+                                            producto.precioVentaProducto !== null &&
+                                            producto.precioVentaProducto !== ''
+                                                ? producto.precioVentaProducto
+                                                : (Number(producto.precioProducto || 0) * 1.2).toFixed(2);
+                                    %>
                                         <tr class="align-middle">
                                             <td>
                                                 <%= producto.idProducto %>
@@ -46,6 +52,9 @@
                                             </td>
                                             <td>
                                                 <%= producto.precioProducto %>
+                                            </td>
+                                            <td>
+                                                <%= precioVentaMostrar %>
                                             </td>
                                             <td>
                                                 <a class="btn btn-warning"

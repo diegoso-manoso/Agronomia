@@ -9,8 +9,7 @@
     <main>
         <div class="container">
             <%- include('../secciones/menu'); %>
-                <h1>Productos EJS</h1>
-                <!--Aqui va el contenido principal-->
+                <h1>Insumos Agrícolas</h1>
 
                 <div class="row mt-5">
                     <div class="col-2"></div>
@@ -18,37 +17,53 @@
                         <form action="/modificarProducto" method="post">
 
                             <% producto.forEach((producto)=> {
-                                %>
+                                const precioVentaSugerido = (Number(producto.precioProducto || 0) * 1.2).toFixed(2);
+                            %>
 
                                 <div class="card">
 
                                     <div class="card-header">
-                                        <h2>Modificar Producto</h2>
+                                        <h2>Modificar Insumo</h2>
                                     </div>
 
                                     <div class="card-body">
+                                        <label class="form-label">ID</label>
                                         <input type="text" class="form-control" readonly="true" name="idProducto"
                                             id="idProducto" value="<%= producto.idProducto %>" />
                                         <br />
+
+                                        <label class="form-label">Nombre del Insumo</label>
                                         <input type="text" class="form-control" name="nombreProducto"
                                             id="nombreProducto" value="<%= producto.nombreProducto %>"
-                                            placeholder="Nombre del Producto" />
+                                            placeholder="Nombre del Insumo" />
                                         <br />
+
+                                        <label class="form-label">Marca del Insumo</label>
                                         <input type="text" class="form-control" name="marcaProducto" id="marcaProducto"
-                                            value="<%= producto.marcaProducto %>" placeholder="Marca del Producto" />
+                                            value="<%= producto.marcaProducto %>" placeholder="Marca del Insumo" />
                                         <br />
-                                        <input type="text" class="form-control" name="precioProducto"
+
+                                        <label class="form-label">Precio Base ($)</label>
+                                        <input type="number" step="0.01" class="form-control" name="precioProducto"
                                             id="precioProducto" value="<%= producto.precioProducto %>"
-                                            placeholder="Precio del Producto" />
-                                        <div class="card-footer">
-                                            <a class="btn btn-secondary" href="/productos">Cancelar</a>
-                                            <button type="submit" class="btn btn-primary">
-                                                Guardar Producto
-                                            </button>
-                                        </div>
+                                            placeholder="Precio del Insumo" />
+                                        <br />
+
+                                        <label class="form-label">Precio a Venta ($)</label>
+                                        <input type="number" step="0.01" class="form-control" name="precioVenta"
+                                            id="precioVenta" value="<%= producto.precioVenta ?? precioVentaSugerido %>"
+                                            placeholder="Precio a Venta" />
+                                    </div>
+
+                                    <div class="card-footer">
+                                        <a class="btn btn-secondary" href="/productos">Cancelar</a>
+                                        <button type="submit" class="btn btn-primary">
+                                            Guardar Insumo
+                                        </button>
+                                    </div>
                                 </div>
 
-                                <% }); %>
+                            <% }); %>
 
                         </form>
                     </div>
