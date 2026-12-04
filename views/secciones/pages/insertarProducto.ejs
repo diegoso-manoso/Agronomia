@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insertar Producto</title>
+    <%- include('../secciones/head') %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main class="flex-fill">
+        <div class="container">
+            <%- include('../secciones/menu') %>
+
+            <div class="row mt-5 justify-content-center">
+                <div class="col-8">
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Nuevo Producto</h4>
+                        </div>
+                        <form action="/insertarProducto" method="POST">
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <label for="nombreProducto" class="form-label">Nombre del Producto</label>
+                                    <input type="text" class="form-control" name="nombreProducto" id="nombreProducto" placeholder="Nombre del Producto" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="marcaProducto" class="form-label">Marca del Producto</label>
+                                    <input type="text" class="form-control" name="marcaProducto" id="marcaProducto" placeholder="Marca del Producto" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="precioProducto" class="form-label">Precio del Producto $</label>
+                                    <input type="text" class="form-control" name="precioProducto" id="precioProducto" placeholder="Precio del Producto" required>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <a class="btn btn-secondary" href="/productos">Cancelar</a>
+                                <button type="submit" class="btn btn-primary">Guardar Producto</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer') %>
+    </footer>
+</body>
+</html>

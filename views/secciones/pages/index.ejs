@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+
+            <!-- Banner principal con imagen -->
+            <div class="card bg-dark text-white mt-4 border-0">
+                <img src="/agronomia.png" class="card-img-top p-2" alt="Fertilizantes" style="height: 600px; object-fit: contain;">
+                <div class="card-img-overlay d-flex flex-column justify-content-center align-items-center text-center">
+                    <h1 class="card-title fw-bold">Agronomía Productos</h1>
+                    <p class="card-text col-md-8">
+                        Administración de insumos, semillas y productos agrícolas.
+                    </p>
+                    <div class="mt-2">
+                        <a href="/productos" class="btn btn-success me-2">Ver Productos</a> 
+                        <a href="/insertarProducto" class="btn btn-light">Agregar Producto</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección de tarjetas con imágenes -->
+            <div class="row row-cols-1 row-cols-md-3 g-4 mt-3 mb-5">
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="/semillas1.png" class="card-img-top p-2" alt="Fertilizantes" style="height: 220px; object-fit: contain;">
+                        <div class="card-body">
+                            <h5 class="card-title">Semillas y Cultivos</h5>
+                            <p class="card-text">Control y registro de variedades disponibles en almacén.</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="/productos" class="btn btn-outline-success btn-sm">Consultar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="/fertilizante.png" class="card-img-top p-2" alt="Fertilizantes" style="height: 220px; object-fit: contain;">
+                        <div class="card-body">
+                            <h5 class="card-title">Fertilizantes e Insumos</h5>
+                            <p class="card-text">Actualiza marcas, presentaciones y precios de manera rápida.</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="/insertarProducto" class="btn btn-outline-success btn-sm">Registrar</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <div class="card h-100">
+                        <img src="/herramientas1.png" class="card-img-top p-2" alt="Fertilizantes" style="height: 220px; object-fit: contain;">
+                        <div class="card-body">
+                            <h5 class="card-title">Inventario General</h5>
+                            <p class="card-text">Edita o elimina productos registrados en la base de datos.</p>
+                        </div>
+                        <div class="card-footer bg-transparent">
+                            <a href="/productos" class="btn btn-outline-success btn-sm">Administrar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-light">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>
